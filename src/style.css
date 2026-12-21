@@ -1,18 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
-  font-family:
-    'Manrope',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: Arial, sans-serif;
   color: #34342f;
   background: #f8f7f3;
+  font-weight: 400;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  font-size: 14px;
+  font-size: 15px;
   --purple: #7963bd;
   --muted: #8a8982;
   --line: #eae7df;
@@ -65,9 +59,9 @@ p {
 }
 h1 {
   font-size: clamp(28px, 3vw, 40px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.28;
-  letter-spacing: -1.6px;
+  letter-spacing: -1px;
 }
 h2 {
   font-size: 19px;
@@ -85,7 +79,7 @@ ul {
   line-height: 1.8;
 }
 strong {
-  font-weight: 700;
+  font-weight: 400;
 }
 small {
   font-size: 12px;
@@ -113,7 +107,7 @@ small {
   display: block;
   color: #9a978e;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 1.8px;
   line-height: 1.7;
   text-transform: uppercase;
@@ -153,12 +147,12 @@ small {
   align-items: center;
   gap: 12px;
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -1.2px;
   margin: 0 10px 49px;
 }
 .brand-light {
-  font-weight: 500;
+  font-weight: 400;
   color: #8f82b3;
 }
 .brand small {
@@ -180,7 +174,7 @@ small {
 }
 .nav-caption {
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: 1.6px;
   color: #b1aea5;
   padding: 0 15px;
@@ -198,7 +192,7 @@ small {
   border-radius: 11px;
   color: #85827a;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   transition: background 0.2s;
 }
 .sidebar nav a:hover {
@@ -223,7 +217,7 @@ small {
 }
 .sidebar-note p {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   margin: 12px 0 8px;
   line-height: 1.6;
 }
@@ -257,7 +251,7 @@ small {
   border-radius: 50%;
   background: #e8dfd1;
   color: #927a60;
-  font-weight: 700;
+  font-weight: 400;
 }
 .workspace {
   margin-left: 238px;
@@ -288,12 +282,12 @@ small {
   border-radius: 20px;
   padding: 8px 14px;
   color: #aa8d41;
-  font-weight: 800;
+  font-weight: 400;
   white-space: nowrap;
 }
 .coin-pill span {
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .page {
   padding: 36px 42px 28px;
@@ -334,7 +328,7 @@ small {
   padding: 12px 19px;
   border-radius: 9px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   transition:
     background 0.2s,
     transform 0.2s;
@@ -380,7 +374,7 @@ small {
   background: none;
   color: var(--purple);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 400;
   padding: 8px 0;
   white-space: nowrap;
 }
@@ -468,7 +462,7 @@ small {
   right: 9%;
   top: 14%;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 400;
   color: #9f8db6;
   animation: float 3s ease-in-out infinite;
   z-index: 1;
@@ -546,7 +540,7 @@ small {
 .pet-actions small {
   color: #ae9a6e;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .vacation-toggle {
   display: flex;
@@ -598,12 +592,12 @@ small {
 .stat-card strong {
   display: block;
   font-size: 25px;
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.3;
 }
 .stat-card strong small {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .stat-card div > span {
   font-size: 10px;
@@ -728,7 +722,7 @@ small {
   font-size: 12px;
 }
 .running-banner span {
-  font-weight: 700;
+  font-weight: 400;
 }
 .field {
   display: flex;
@@ -736,7 +730,7 @@ small {
   gap: 9px;
   color: #7a7469;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .field input,
 .field select {
@@ -1145,7 +1139,7 @@ small {
 }
 .timer {
   font-size: 76px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -4px;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
@@ -1614,4 +1608,35 @@ small {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.small,
+.progress-caption,
+.progress-caption strong,
+.stat-card div > span,
+.daily-task small,
+.topic-label small,
+.pet-actions small,
+.history-row small,
+.subject-card .eyebrow,
+.vacation-toggle,
+.text-button {
+  font-size: 12px;
+}
+.sidebar-bottom {
+  margin-top: auto;
+}
+.pet-panel .section-heading {
+  justify-content: flex-end;
+}
+
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: 400;
+}
+.daily-progress .progress-block {
+  margin-top: 0;
 }

@@ -11,11 +11,9 @@ const name = ref('')
   <div class="profile-screen">
     <section class="panel profile-picker">
       <div class="profile-brand">
-        <span class="brand-icon">✿</span><strong>study<span>pet</span></strong>
+        <strong>study<span>pet</span></strong>
       </div>
-      <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО ПОДГОТОВКИ</p>
-      <h1>С кого начнём?</h1>
-      <p class="muted">Выбери свой профиль или начни новую историю с питомцем</p>
+      <h1>Профили</h1>
 
       <div v-if="profiles.length" class="profile-list" aria-label="Сохранённые профили">
         <div v-for="profile in profiles" :key="profile.id" class="profile-card">
@@ -42,7 +40,7 @@ const name = ref('')
       </div>
 
       <form class="profile-form" @submit.prevent="emit('create', name)">
-        <h2>{{ profiles.length ? 'Или создай новый профиль' : 'Создай первый профиль' }}</h2>
+        <h2>{{ profiles.length ? 'Новый профиль' : 'Создание профиля' }}</h2>
         <label class="field"
           >Твоё имя<input
             v-model="name"
@@ -53,11 +51,8 @@ const name = ref('')
         /></label>
         <p v-if="error" class="profile-error" role="alert">{{ error }}</p>
         <button class="button primary wide" type="submit">Создать профиль <span>→</span></button>
-        <p class="small muted">Новый профиль — новый питомец и чистый учебный план</p>
       </form>
-      <p class="small muted profile-note">
-        Без паролей · профили сохраняются только в этом браузере
-      </p>
+      <p class="small muted profile-note">Профили сохраняются в этом браузере</p>
     </section>
   </div>
 </template>
@@ -88,7 +83,7 @@ const name = ref('')
 }
 .profile-brand strong > span {
   color: #8f82b3;
-  font-weight: 500;
+  font-weight: 400;
 }
 .eyebrow,
 h1,

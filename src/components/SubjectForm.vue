@@ -26,9 +26,6 @@ function submit() {
     <label class="field"
       >Дата экзамена<input v-model="examDate" type="date" :min="dayKey()" required
     /></label>
-    <p class="small muted">
-      После сохранения добавь темы в карточке предмета — подготовка закончится до дня экзамена
-    </p>
     <div class="actions">
       <button class="button primary" type="submit">Сохранить</button
       ><button class="button secondary" type="button" @click="emit('cancel')">Отмена</button>

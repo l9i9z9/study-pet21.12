@@ -172,11 +172,7 @@ export const useStudyStore = defineStore('study', () => {
         ),
   )
   const moodLabel = computed(() =>
-    mood.value >= 70
-      ? 'Доволен и готов поддержать'
-      : mood.value >= 40
-        ? 'Соскучился по тебе'
-        : 'Грустит — пора немного поиграть',
+    mood.value >= 70 ? 'Доволен' : mood.value >= 40 ? 'Скучает' : 'Грустит',
   )
 
   function persistProfiles() {
@@ -269,13 +265,13 @@ export const useStudyStore = defineStore('study', () => {
       name: name.trim().slice(0, 24) || 'Бублик',
       adopted: true,
     }
-    notify('Вы теперь команда — начнём подготовку!')
+    notify('Питомец выбран')
   }
   function updatePet(type, name) {
     if (!['cat', 'dog', 'turtle'].includes(type)) return
     state.value.pet.type = type
     state.value.pet.name = name.trim().slice(0, 24) || state.value.pet.name || 'Бублик'
-    notify('Питомец обновлён — ваша история продолжается')
+    notify('Питомец изменён')
   }
   function saveSubject(value) {
     if (!value.title.trim() || !value.examDate) return
@@ -331,7 +327,7 @@ export const useStudyStore = defineStore('study', () => {
     if (topic.done && !topic.rewarded) {
       topic.rewarded = true
       state.value.coins += 15
-      notify('Тема изучена! +15 монет для питомца')
+      notify('Тема выполнена · +15 монет')
     }
   }
   function care(action) {
@@ -341,16 +337,14 @@ export const useStudyStore = defineStore('study', () => {
       return
     }
     if (mood.value >= 100) {
-      notify('Питомец уже счастлив! Сохрани монеты на потом')
+      notify('Настроение уже максимальное')
       return
     }
     const currentMood = mood.value
     state.value.coins -= cost
     state.value.pet.baseMood = Math.min(100, currentMood + (action === 'food' ? 15 : 25))
     state.value.pet.lastCare = today.value
-    notify(
-      action === 'food' ? 'Вкусно! Питомец доволен' : 'Поиграли вместе — настроение стало лучше!',
-    )
+    notify(action === 'food' ? 'Питомец накормлен' : 'Настроение повышено')
   }
   function setVacation(value) {
     const currentMood = mood.value
@@ -393,7 +387,7 @@ export const useStudyStore = defineStore('study', () => {
         })),
       }),
     )
-    notify('Добавлены три предмета — можно менять их и добавлять свои')
+    notify('Добавлены три примера предметов')
   }
   function startFocus(topicId, minutes) {
     if (state.value.focus) {
@@ -411,7 +405,7 @@ export const useStudyStore = defineStore('study', () => {
       return
     }
     if (studiedToday.value + duration > state.value.dailyMinutes) {
-      notify('Занятие превышает дневной лимит — выбери меньше времени или отдохни')
+      notify('Занятие превышает дневной лимит — уменьши длительность')
       return
     }
     state.value.focus = {
@@ -447,7 +441,6 @@ export const useStudyStore = defineStore('study', () => {
   function finishFocus() {
     const focus = state.value.focus
     if (!focus) return
-    // Сначала убираем активный таймер: повторный тик не начислит награду снова
     state.value.focus = null
     const earned = Math.min(10, Math.max(1, Math.floor(focus.duration / 5)))
     state.value.sessions.push({
@@ -462,7 +455,7 @@ export const useStudyStore = defineStore('study', () => {
       ?.topics.find((t) => t.id === focus.topicId)
     if (topic) topic.studiedMinutes = (topic.studiedMinutes || 0) + focus.duration
     state.value.coins += earned
-    notify(`Занятие завершено! +${earned} ✦ Питомец проснулся — пора сделать перерыв`)
+    notify(`Занятие завершено · +${earned} монет`)
   }
   function tick() {
     now.value = Date.now()

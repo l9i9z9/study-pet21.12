@@ -29,7 +29,6 @@ onMounted(search)
 
 <template>
   <div class="book-search">
-    <p class="small muted">Книги для подготовки к предмету «{{ subject.title }}»</p>
     <form class="book-search-form" @submit.prevent="search">
       <label class="field grow">
         Что ищем?
@@ -39,7 +38,6 @@ onMounted(search)
         {{ loading ? 'Ищем…' : 'Найти' }}
       </button>
     </form>
-    <p class="small muted">Можно уточнить тему или попробовать название на английском</p>
 
     <p v-if="loading" class="book-state muted" role="status">Ищем книги в Open Library…</p>
     <div v-else-if="error" class="notice error" role="alert">
@@ -63,7 +61,7 @@ onMounted(search)
         </div>
       </li>
     </ul>
-    <p class="small muted">Источник — Open Library · доступ к чтению зависит от издания</p>
+    <p class="small muted">Источник: Open Library</p>
   </div>
 </template>
 
@@ -107,7 +105,7 @@ onMounted(search)
 }
 .book-title {
   color: var(--purple);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 13px;
   overflow-wrap: anywhere;
   line-height: 1.6;

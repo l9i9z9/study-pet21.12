@@ -38,25 +38,19 @@ function focus(topicId) {
   <div class="page-heading">
     <div>
       <p class="eyebrow">{{ todayDate }}</p>
-      <h1>
-        Всё начинается<br class="mobile-break" />
-        с маленького шага<span class="accent">✦</span>
-      </h1>
-      <p class="muted">Твой план на сегодня — и напарник, который всегда рядом</p>
+      <h1>Сегодня</h1>
     </div>
     <RouterLink to="/subjects" class="button primary">+ Добавить предмет</RouterLink>
   </div>
   <div class="dashboard-grid">
     <section class="panel pet-panel">
       <div class="section-heading">
-        <span class="eyebrow">ТВОЙ НАПАРНИК</span
-        ><span class="badge">{{
+        <span class="badge">{{
           store.focusRunning ? 'Тихий час' : store.state.pet.vacation ? 'На отдыхе' : 'Дома'
         }}</span>
       </div>
       <div class="pet-scene">
-        <span class="scene-spark one">✦</span><span class="scene-spark two">✧</span
-        ><PetAvatar
+        <PetAvatar
           :type="store.state.pet.type"
           :sleeping="store.focusRunning"
           :sad="store.mood < 40"
@@ -65,7 +59,7 @@ function focus(topicId) {
       <h2 class="pet-name">{{ store.state.pet.name }}</h2>
       <button class="text-button" @click="editingPet = true">Изменить питомца</button>
       <p class="muted">
-        {{ store.focusRunning ? 'Спит, пока ты занимаешься — тсс…' : store.moodLabel }}
+        {{ store.focusRunning ? 'Спит' : store.moodLabel }}
       </p>
       <ProgressBar :value="store.mood" label="Настроение" />
       <div class="pet-actions">
@@ -74,13 +68,13 @@ function focus(topicId) {
           :disabled="store.focusRunning || store.state.coins < 10 || store.mood >= 100"
           @click="store.care('food')"
         >
-          Покормить <small>10 ✦</small></button
+          Покормить <small>10 монет</small></button
         ><button
           class="button secondary"
           :disabled="store.focusRunning || store.state.coins < 15 || store.mood >= 100"
           @click="store.care('play')"
         >
-          Поиграть <small>15 ✦</small>
+          Поиграть <small>15 монет</small>
         </button>
       </div>
       <label class="vacation-toggle"
@@ -112,7 +106,6 @@ function focus(topicId) {
       <section class="panel tasks-panel">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">БЕЗ СПЕШКИ И ЗАВАЛОВ</p>
             <h2>План на сегодня</h2>
           </div>
           <RouterLink to="/plan" class="text-button">Весь план →</RouterLink>
@@ -133,32 +126,20 @@ function focus(topicId) {
           </div>
         </div>
         <div v-else class="empty-state">
-          <span>✧</span>
           <h3>
-            {{ store.topics.length ? 'На сегодня всё спокойно' : 'Давай составим первый план' }}
+            {{ store.topics.length ? 'Нет запланированных занятий' : 'Нет тем подготовки' }}
           </h3>
           <p>
             {{
               store.topics.length
                 ? 'Если остались темы, проверь расписание и предупреждения в плане'
-                : 'Добавь предмет и темы — мы распределим подготовку по дням'
+                : 'Добавь предмет и темы'
             }}
           </p>
           <RouterLink to="/subjects" class="button secondary">К предметам →</RouterLink>
         </div>
       </section>
       <section class="panel daily-progress">
-        <div>
-          <span class="eyebrow">ТВОЙ РИТМ</span>
-          <h2>Учёба с заботой о себе</h2>
-          <p class="small muted">
-            {{
-              store.studiedToday >= store.state.dailyMinutes
-                ? 'План по времени выполнен — вы с питомцем заслужили отдых'
-                : `Сегодня запланировано не больше ${store.state.dailyMinutes} минут фокуса`
-            }}
-          </p>
-        </div>
         <ProgressBar :value="dayProgress" label="Дневной лимит времени" />
       </section>
     </div>
@@ -166,15 +147,13 @@ function focus(topicId) {
   <div class="bottom-grid">
     <section class="panel overall-panel">
       <div>
-        <p class="eyebrow">ШАГ ЗА ШАГОМ</p>
-        <h2>Ты уже ближе к цели</h2>
+        <h2>Общий прогресс</h2>
         <p class="muted">Изучено {{ store.completed }} из {{ store.topics.length }} тем</p>
       </div>
       <ProgressBar :value="store.progress" label="Готовность к сессии" />
     </section>
     <section class="exam-note">
-      <span class="eyebrow">БЛИЖАЙШИЙ ЭКЗАМЕН</span
-      ><template v-if="nearest"
+      <template v-if="nearest"
         ><h2>{{ nearest.title }}</h2>
         <p>
           {{ formatDate(nearest.examDate) }} ·
@@ -185,9 +164,9 @@ function focus(topicId) {
           }}
         </p></template
       ><template v-else
-        ><h2>Твоя цель впереди</h2>
-        <p>Добавь дату первого экзамена</p></template
-      ><span class="exam-decoration" aria-hidden="true">✷</span>
+        ><h2>Нет ближайших экзаменов</h2>
+        <p>Укажи дату экзамена в предметах</p></template
+      >
     </section>
   </div>
   <BaseModal v-if="editingPet" title="Твой питомец" @close="editingPet = false">

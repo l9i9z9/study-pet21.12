@@ -26,17 +26,12 @@ function focus(topicId) {
 <template>
   <div class="page-heading">
     <div>
-      <p class="eyebrow">У КАЖДОЙ ТЕМЫ ЕСТЬ СВОЁ ВРЕМЯ</p>
-      <h1>Спокойный план<span class="accent">✦</span></h1>
-      <p class="muted">Начнём с ближайших экзаменов, а день самого экзамена оставим свободным</p>
+      <h1>План подготовки</h1>
     </div>
   </div>
   <section class="panel settings-panel">
     <div>
-      <h2>Сколько времени есть на учёбу?</h2>
-      <p class="muted small">
-        Лимит действует на каждый день и учитывает уже проведённые сегодня занятия
-      </p>
+      <h2>Дневной лимит</h2>
     </div>
     <form class="actions" @submit.prevent="save">
       <label class="field"
@@ -66,7 +61,7 @@ function focus(topicId) {
   </section>
   <section v-if="!store.topics.length" class="panel empty-state">
     <span>▦</span>
-    <h2>План начинается с тем</h2>
+    <h2>Нет тем подготовки</h2>
     <p>Добавь хотя бы один предмет и тему подготовки</p>
     <RouterLink to="/subjects" class="button primary">Добавить предмет →</RouterLink>
   </section>
@@ -115,12 +110,8 @@ function focus(topicId) {
             </button>
           </div>
         </div>
-        <p v-if="!day.blocks.length" class="free-day">✧<br />Время для себя</p>
+        <p v-if="!day.blocks.length" class="free-day">Нет занятий</p>
       </article>
-    </div>
-    <p class="small muted">
-      Длинные темы делятся на несколько дней — если оценённое время уже потрачено, но тема ещё не
-      закрыта, добавляем 15 минут на повторение, план рассчитан максимум на год
-    </p></template
+    </div></template
   >
 </template>

@@ -17,11 +17,7 @@ function submit() {
 <template>
   <div :class="editing ? 'pet-edit' : 'welcome-wrap'">
     <section :class="editing ? 'pet-edit-content' : 'welcome panel'">
-      <span v-if="!editing" class="eyebrow">ТВОЯ МАЛЕНЬКАЯ КОМАНДА</span>
-      <h1 v-if="!editing">К сессии — вместе</h1>
-      <p v-if="!editing" class="muted">
-        Выбери напарника для подготовки — пусть маленькие победы радуют вас обоих
-      </p>
+      <h1 v-if="!editing">Выбери питомца</h1>
       <form @submit.prevent="submit">
         <div class="pet-choices">
           <button
@@ -40,16 +36,9 @@ function submit() {
           >Как зовут питомца?<input v-model="name" maxlength="24" placeholder="Например, Бублик"
         /></label>
         <button class="button primary wide" type="submit">
-          {{ editing ? 'Сохранить изменения' : 'Начать нашу историю' }} <span>→</span>
+          {{ editing ? 'Сохранить изменения' : 'Сохранить питомца' }} <span>→</span>
         </button>
       </form>
-      <p class="small muted">
-        {{
-          editing
-            ? 'Предметы, монеты и прогресс останутся с тобой'
-            : 'Здесь можно отдыхать — забота всегда вернёт питомцу хорошее настроение'
-        }}
-      </p>
     </section>
   </div>
 </template>

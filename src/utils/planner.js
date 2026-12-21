@@ -21,8 +21,6 @@ export function daysBetween(from, to) {
   return Math.round((utc(to) - utc(from)) / 86400000)
 }
 
-// Сначала планируем ближайшие экзамены Большую тему можно разделить на несколько дней
-// День экзамена не используем: подготовка заканчивается накануне
 export function buildPlan(subjects, dailyMinutes, sessions, today = dayKey()) {
   const days = []
   const overflow = []
@@ -44,7 +42,6 @@ export function buildPlan(subjects, dailyMinutes, sessions, today = dayKey()) {
   for (const subject of sorted) {
     for (const topic of subject.topics.filter((item) => !item.done)) {
       let remaining = Math.max(0, topic.minutes - (topic.studiedMinutes || 0))
-      // Если оценённое время потрачено, но тема не закрыта, оставляем время на повторение
       if (remaining === 0) remaining = 15
       for (const day of days) {
         if (day.date >= subject.examDate || remaining <= 0) break

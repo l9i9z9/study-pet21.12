@@ -61,12 +61,8 @@ watch(
   <div v-else class="app-shell">
     <aside class="sidebar">
       <RouterLink to="/" class="brand"
-        ><span class="brand-icon">✿</span
-        ><span
-          >study<span class="brand-light">pet</span><small>К СЕССИИ — ВМЕСТЕ</small></span
-        ></RouterLink
+        ><span>study<span class="brand-light">pet</span></span></RouterLink
       >
-      <p class="nav-caption">ТВОЁ ПРОСТРАНСТВО</p>
       <nav aria-label="Основная навигация">
         <RouterLink
           v-for="link in links"
@@ -78,27 +74,20 @@ watch(
           }}<span v-if="link.to === '/focus' && store.focusRunning" class="live-dot"></span
         ></RouterLink>
       </nav>
-      <div class="sidebar-note">
-        <span>✦</span>
-        <p>Маленькие шаги<br />Большие результаты</p>
-        <small>Ты справишься, а {{ store.state.pet.name }} будет рядом</small>
-      </div>
       <div class="sidebar-bottom">
         <span class="avatar">{{ store.state.pet.name.slice(0, 1) }}</span>
         <div>
-          <strong>{{ store.activeProfile.name }}</strong><small
-            >{{ store.state.pet.name }} рядом</small
-          >
+          <strong>{{ store.activeProfile.name }}</strong>
         </div>
       </div>
     </aside>
     <div class="workspace">
       <header class="topbar">
-        <span>{{ route.meta.title }} <span class="muted">/ Study Pet</span></span>
+        <span>{{ route.meta.title }}</span>
         <div class="actions">
           <span class="account-name">{{ store.activeProfile.name }}</span>
           <span v-if="store.state.pet.vacation" class="badge">Режим отдыха</span
-          ><span class="coin-pill">✦ {{ store.state.coins }} <span>монет</span></span>
+          ><span class="coin-pill">{{ store.state.coins }} <span>монет</span></span>
           <button class="text-button" @click="logout">Выйти</button>
         </div>
       </header>
@@ -114,10 +103,6 @@ watch(
         <span>Вернуться →</span></RouterLink
       >
       <main class="page"><RouterView /></main>
-      <footer class="footer">
-        <span>Study Pet · Учись в своём ритме</span
-        ><span>Прогресс сохраняется в этом браузере</span>
-      </footer>
     </div>
   </div>
   <BaseModal v-if="profileToDelete" title="Удалить профиль?" @close="profileToDelete = null">
@@ -159,7 +144,7 @@ watch(
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-weight: 700;
+  font-weight: 400;
 }
 @media (max-width: 580px) {
   .account-name {

@@ -58,9 +58,7 @@ function add() {
         @delete="emit('delete-topic', topic.id)"
         @focus="emit('focus', topic.id)"
       />
-      <p v-if="!subject.topics.length" class="muted small empty-inline">
-        Добавь первую тему — и она появится в плане
-      </p>
+      <p v-if="!subject.topics.length" class="muted small empty-inline">Тем пока нет</p>
     </div>
     <form class="topic-form" @submit.prevent="add">
       <label class="field grow"
@@ -80,7 +78,6 @@ function add() {
       /></label>
       <button class="button secondary" type="submit" aria-label="Добавить тему">+</button>
     </form>
-    <p class="small muted">Число рядом с темой — примерное время в минутах</p>
     <button class="text-button" @click="emit('materials')">Книги по предмету →</button>
   </article>
 </template>

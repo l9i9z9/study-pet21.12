@@ -39,9 +39,7 @@ function confirmDelete() {
 <template>
   <div class="page-heading">
     <div>
-      <p class="eyebrow">БОЛЬШАЯ ЦЕЛЬ — МАЛЕНЬКИЕ ТЕМЫ</p>
-      <h1>Мои предметы<span class="accent">✦</span></h1>
-      <p class="muted">Собери всё, что нужно повторить, — распределим подготовку по дням</p>
+      <h1>Мои предметы</h1>
     </div>
     <button class="button primary" @click="open()">+ Добавить предмет</button>
   </div>
@@ -78,13 +76,9 @@ function confirmDelete() {
   </div>
   <section v-else class="panel empty-state large">
     <span>▤</span>
-    <h2>{{ query ? 'Ничего не нашлось' : 'Первый предмет — первый шаг' }}</h2>
+    <h2>{{ query ? 'Ничего не нашлось' : 'Предметов пока нет' }}</h2>
     <p>
-      {{
-        query
-          ? 'Попробуй другое название'
-          : 'Добавь свой первый экзамен или посмотри готовый пример'
-      }}
+      {{ query ? 'Попробуй другое название' : 'Добавь предмет или загрузи пример' }}
     </p>
     <button v-if="!query" class="button primary" @click="open()">Добавить предмет</button>
   </section>

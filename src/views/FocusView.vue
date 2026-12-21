@@ -34,21 +34,12 @@ function cancel() {
 <template>
   <div class="page-heading">
     <div>
-      <p class="eyebrow">ОДНА ТЕМА НЕМНОГО ТИШИНЫ</p>
-      <h1>Время сосредоточиться<span class="accent">✦</span></h1>
-      <p class="muted">Пока ты занимаешься, {{ store.state.pet.name }} спит рядом</p>
+      <h1>Фокус</h1>
     </div>
     <span class="badge">Осталось {{ remainingBudget }} мин на сегодня</span>
   </div>
   <div class="focus-layout">
     <section class="panel focus-panel">
-      <span class="eyebrow">{{
-        store.focusRunning
-          ? 'ТИШЕ, ПИТОМЕЦ СПИТ'
-          : store.state.focus
-            ? 'МОЖНО НЕМНОГО ВЫДОХНУТЬ'
-            : 'УСТРОЙСЯ ПОУДОБНЕЕ'
-      }}</span>
       <div class="focus-pet">
         <PetAvatar
           :type="store.state.pet.type"
@@ -65,10 +56,7 @@ function cancel() {
             Ⅱ Пауза</button
           ><button v-else class="button primary" @click="store.resumeFocus">▷ Продолжить</button
           ><button class="button secondary" @click="cancel">Сбросить</button>
-        </div>
-        <p class="small muted">
-          Таймер продолжает работать при переходах и обновлении страницы
-        </p></template
+        </div></template
       >
       <form v-else class="focus-form" @submit.prevent="start">
         <div class="timer timer-preview">{{ String(minutes || 0).padStart(2, '0') }}:00</div>
@@ -116,21 +104,16 @@ function cancel() {
           Сначала выключи режим отдыха на странице «Сегодня»
         </p>
         <p v-else-if="minutes > remainingBudget" class="small warning">
-          Это занятие не помещается в дневной лимит — выбери меньше времени или отдохни
+          Занятие превышает дневной лимит — уменьши длительность
         </p>
       </form>
     </section>
     <div class="focus-aside">
       <section class="panel">
-        <p class="eyebrow">ЗАБОТА О ТЕБЕ</p>
-        <h2>Не нужно успевать всё сразу</h2>
+        <h2>Учёт занятий</h2>
         <ul class="tips">
-          <li>Убери телефон и оставь одну учебную задачу</li>
-          <li>После занятия встань, попей воды и сделай перерыв</li>
-          <li>
-            За время занятия ты получаешь монеты, а за изученную тему — ещё 15 монет за результат
-          </li>
-          <li>Когда закончишь изучать тему, отметь её в предметах — таймер запишет только время</li>
+          <li>За занятие начисляются монеты, за выполненную тему — 15 монет</li>
+          <li>Таймер сохраняет время, выполненную тему отметь в «Предметах»</li>
         </ul>
       </section>
       <section class="panel history-panel">
@@ -138,7 +121,7 @@ function cancel() {
           <h2>Последние занятия</h2>
           <span class="badge">{{ store.state.sessions.length }}</span>
         </div>
-        <p v-if="!recent.length" class="muted small">Здесь появятся твои маленькие победы</p>
+        <p v-if="!recent.length" class="muted small">Занятий пока нет</p>
         <div v-for="session in recent" :key="session.id" class="history-row">
           <div>
             <strong>{{ session.title }}</strong><small
